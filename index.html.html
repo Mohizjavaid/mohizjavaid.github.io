@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mohiz Javaid — Creative Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --accent: #c8f23c;
+    --accent-dark: #9ec42a;
+    --gray-100: #f5f5f0;
+    --gray-200: #e8e8e0;
+    --gray-400: #9a9a8e;
+    --gray-600: #5a5a52;
+    --gray-800: #1e1e1a;
+    --card-bg: #141412;
+    --border: rgba(255,255,255,0.08);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray-400);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--black) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--accent-dark); color: var(--black) !important; }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5%;
+    z-index: 99;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--gray-400);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: color var(--transition);
+  }
+  .mobile-menu a:hover { color: var(--white); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 5% 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,242,60,0.08) 0%, transparent 70%);
+    top: 10%; right: -10%;
+    pointer-events: none;
+  }
+  .hero-content { max-width: 800px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(200,242,60,0.1);
+    border: 1px solid rgba(200,242,60,0.3);
+    color: var(--accent);
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 .highlight { color: var(--accent); }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--gray-400);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    padding: 0.85rem 2rem;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-secondary:hover { border-color: var(--gray-400); background: rgba(255,255,255,0.04); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--white);
+  }
+  .stat-label { font-size: 0.82rem; color: var(--gray-400); font-weight: 500; margin-top: 0.2rem; }
+
+  /* SECTIONS */
+  section { padding: 6rem 5%; }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--accent); display: block; }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-desc { color: var(--gray-400); max-width: 520px; font-size: 1rem; line-height: 1.7; margin-bottom: 3rem; }
+
+  /* ABOUT */
+  #about { background: var(--gray-800); border-radius: 24px; margin: 0 2%; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .about-avatar {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #1a1a14 0%, #2a2a1e 100%);
+    border: 2px dashed rgba(200,242,60,0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .about-avatar:hover { border-color: var(--accent); }
+  .avatar-initials {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--accent);
+    opacity: 0.6;
+    line-height: 1;
+  }
+  .avatar-hint { font-size: 0.8rem; color: var(--gray-400); }
+  #avatar-img { display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; }
+  .about-text p { color: var(--gray-400); line-height: 1.8; margin-bottom: 1rem; font-size: 1rem; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .tag {
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: rgba(200,242,60,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(200,242,60,0.2);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: var(--transition);
+    cursor: default;
+  }
+  .skill-card:hover { border-color: rgba(200,242,60,0.35); transform: translateY(-4px); background: #1a1a14; }
+  .skill-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(200,242,60,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+  .skill-name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .skill-desc { color: var(--gray-400); font-size: 0.88rem; line-height: 1.6; }
+
+  /* PORTFOLIO */
+  #portfolio { background: var(--gray-800); border-radius: 24px; margin: 0 2%; }
+  .portfolio-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .tab-btn {
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--gray-400);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font-body);
+  }
+  .tab-btn:hover { color: var(--white); border-color: var(--gray-400); }
+  .tab-btn.active { background: var(--accent); color: var(--black); border-color: var(--accent); }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .portfolio-item {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+  }
+  .portfolio-item:hover { transform: translateY(-6px); border-color: rgba(200,242,60,0.3); }
+  .portfolio-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #1a1a14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .portfolio-thumb img { width: 100%; height: 100%; object-fit: cover; display: none; }
+  .thumb-icon { font-size: 2.5rem; opacity: 0.3; }
+  .thumb-hint { font-size: 0.78rem; color: var(--gray-600); }
+  .portfolio-type-badge {
+    position: absolute;
+    top: 0.75rem; left: 0.75rem;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid var(--border);
+    color: var(--gray-400);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 40px;
+    backdrop-filter: blur(8px);
+  }
+  .upload-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(200,242,60,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+  }
+  .portfolio-item:hover .upload-overlay { opacity: 1; }
+  .upload-overlay span {
+    background: var(--accent);
+    color: var(--black);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 40px;
+  }
+  .portfolio-info { padding: 1.2rem 1.4rem; }
+  .portfolio-info h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 0.3rem; }
+  .portfolio-info p { color: var(--gray-400); font-size: 0.85rem; }
+
+  /* ADD WORK BTN */
+  .add-work-btn {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: 2px dashed rgba(200,242,60,0.2);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--gray-400);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    font-family: var(--font-body);
+  }
+  .add-work-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(200,242,60,0.03); }
+  .add-work-btn .plus { font-size: 2rem; font-weight: 300; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--white);
+    text-decoration: none;
+    transition: var(--transition);
+    font-weight: 500;
+  }
+  .contact-link:hover { border-color: var(--accent); background: rgba(200,242,60,0.04); }
+  .contact-link-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(200,242,60,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-link-info { flex: 1; }
+  .contact-link-label { font-size: 0.78rem; color: var(--gray-400); font-weight: 500; margin-bottom: 0.1rem; }
+  .contact-link-value { font-size: 0.92rem; font-weight: 600; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--gray-400); }
+  .form-group input,
+  .form-group textarea {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--white);
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    outline: none;
+    transition: border-color var(--transition);
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: rgba(200,242,60,0.5); }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--gray-600); }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 5%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer p { color: var(--gray-400); font-size: 0.88rem; }
+  footer .footer-accent { color: var(--accent); font-weight: 700; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    backdrop-filter: blur(8px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 480px;
+    width: 100%;
+  }
+  .modal-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .modal-sub { color: var(--gray-400); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .modal-actions { display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem; }
+  .modal-cancel {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--gray-400);
+    padding: 0.6rem 1.2rem;
+    border-radius: 40px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: var(--transition);
+  }
+  .modal-cancel:hover { color: var(--white); border-color: var(--gray-400); }
+  .modal-confirm {
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 40px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: var(--transition);
+  }
+  .modal-confirm:hover { background: var(--accent-dark); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--card-bg);
+    border: 1px solid rgba(200,242,60,0.3);
+    color: var(--white);
+    padding: 0.75rem 1.25rem;
+    border-radius: 40px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    z-index: 300;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: var(--transition);
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    section { padding: 4rem 5%; }
+    #about, #portfolio { margin: 0; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Mohiz<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#skills" onclick="toggleMenu()">Skills</a>
+  <a href="#portfolio" onclick="toggleMenu()">Work</a>
+  <a href="#contact" onclick="toggleMenu()">Let's Talk</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for Projects</div>
+    <h1>Mohiz Javaid<br><span class="highlight">AI & Creative</span> Portfolio</h1>
+    <p class="hero-sub">Welcome to my portfolio. I'm an AI student, Graphic Designer, and Video Editor based in Islamabad. Here you'll find my projects in AI, design, and digital media — all in one place.</p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">View My Work →</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <label for="avatar-upload" style="cursor:pointer; display:block; max-width:360px;">
+        <div class="about-avatar" id="avatarBox" title="Click to upload your photo">
+          <div class="avatar-initials">MJ</div>
+          <div class="avatar-hint">Click to upload photo</div>
+          <img id="avatar-img" alt="Mohiz Javaid"/>
+        </div>
+      </label>
+      <input type="file" id="avatar-upload" accept="image/*" style="display:none" onchange="loadAvatar(event)"/>
+    </div>
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Hi, I'm Mohiz Javaid.</h2>
+      <p>I'm originally from <strong style="color:var(--white)">Jammu & Kashmir</strong>, but I'm currently based in <strong style="color:var(--white)">Islamabad, Pakistan</strong>.</p>
+      <p>I'm pursuing my <strong style="color:var(--white)">Bachelor's degree in Artificial Intelligence</strong> and I'm a highly motivated student and hard worker.</p>
+      <p>I believe in growth, creativity, and helping people do their best. I'm always looking to learn, build, and connect with like-minded people.</p>
+      <div class="about-tags">
+        <span class="tag">BS Artificial Intelligence</span>
+        <span class="tag">Content Creator</span>
+        <span class="tag">Video Editing</span>
+        <span class="tag">Graphic Design</span>
+        <span class="tag">Islamabad</span>
+        <span class="tag">Jammu & Kashmir</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Do</div>
+  <h2 class="section-title">Skills & Services</h2>
+  <p class="section-desc">A mix of creative and technical abilities I bring to every project I touch.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🎬</div>
+      <div class="skill-name">Video Editing</div>
+      <div class="skill-desc">Reels, transitions, color grading, and storytelling through motion. Fit check edits are my specialty right now.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Graphic Design</div>
+      <div class="skill-desc">Thumbnails, posts, branding elements, and visual layouts that catch the eye on any feed.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📸</div>
+      <div class="skill-name">Content Creation</div>
+      <div class="skill-desc">Ideating, shooting, and publishing lifestyle and fashion content for social media platforms.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">AI & Tech</div>
+      <div class="skill-desc">Studying AI at university — applying tech thinking to creative work, tools, and workflows.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛍️</div>
+      <div class="skill-name">E-Commerce</div>
+      <div class="skill-desc">Product listings, store setup, and digital selling strategies to help brands grow their online sales.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">✍️</div>
+      <div class="skill-name">Content Writing</div>
+      <div class="skill-desc">Articles, captions, scripts, and blog posts — crafting words that inform, engage, and connect with the audience.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-label">My Work</div>
+  <h2 class="section-title">Portfolio</h2>
+  <p class="section-desc">Click any card to upload your work samples — videos, designs, screenshots, and more.</p>
+
+  <div class="portfolio-tabs">
+    <button class="tab-btn active" onclick="filterWork('all', this)">All Work</button>
+    <button class="tab-btn" onclick="filterWork('video', this)">Video Editing</button>
+    <button class="tab-btn" onclick="filterWork('design', this)">Graphic Design</button>
+    <button class="tab-btn" onclick="filterWork('content', this)">Content</button>
+    <button class="tab-btn" onclick="filterWork('other', this)">Other</button>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+    <!-- items injected by JS -->
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's work together</h2>
+      <p class="section-desc" style="margin-bottom:1rem;">Open to collaborations, freelance projects, and connecting with other creators. Don't hesitate to reach out.</p>
+      <div class="contact-links">
+        <a href="https://instagram.com/yk.moiz0x" class="contact-link" target="_blank">
+          <div class="contact-link-icon">📸</div>
+          <div class="contact-link-info">
+            <div class="contact-link-label">Instagram</div>
+            <div class="contact-link-value">@yk.moiz0x</div>
+          </div>
+          <span style="color:var(--gray-600); font-size:0.9rem;">↗</span>
+        </a>
+        <a href="mailto:mohizjavaid94@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          <div class="contact-link-info">
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">mohizjavaid94@gmail.com</div>
+          </div>
+          <span style="color:var(--gray-600); font-size:0.9rem;">↗</span>
+        </a>
+        <a href="https://wa.me/923235732116" class="contact-link" target="_blank">
+          <div class="contact-link-icon">💬</div>
+          <div class="contact-link-info">
+            <div class="contact-link-label">WhatsApp</div>
+            <div class="contact-link-value">Message me directly</div>
+          </div>
+          <span style="color:var(--gray-600); font-size:0.9rem;">↗</span>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Your name</label>
+          <input type="text" placeholder="e.g. Ali Raza" id="cName"/>
+        </div>
+        <div class="form-group">
+          <label>Your email</label>
+          <input type="email" placeholder="ali@example.com" id="cEmail"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="What's on your mind?" id="cMsg"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%; justify-content:center; border:none; cursor:pointer;" onclick="submitForm()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span class="footer-accent">Mohiz Javaid</span>. All rights reserved.</p>
+  <p style="color:var(--gray-600); font-size:0.8rem;">BS AI · Islamabad · Azad Kashmir</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle">Upload Work Sample</div>
+    <div class="modal-sub" id="modalSub">Add an image or screenshot for this portfolio item.</div>
+    <div class="form-group" style="margin-bottom:0.75rem;">
+      <label>Title</label>
+      <input type="text" id="workTitle" placeholder="e.g. Brand Identity Design"/>
+    </div>
+    <div class="form-group" style="margin-bottom:0.75rem;">
+      <label>Short description</label>
+      <input type="text" id="workDesc" placeholder="e.g. Logo & color palette for a local brand"/>
+    </div>
+    <div class="form-group">
+      <label>Upload image / thumbnail</label>
+      <input type="file" id="workFile" accept="image/*" style="color:var(--gray-400); font-size:0.88rem;"/>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+      <button class="modal-confirm" onclick="saveWork()">Save to Portfolio</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  var workItems = [
+    { id:1, type:'video', title:'Video Editing', desc:'My first outfit video reel', img:null },
+    { id:2, type:'design', title:'Graphic Design', desc:'Graphic design sample', img:null },
+    { id:3, type:'content', title:'Content', desc:'Content strategy sample', img:null },
+    { id:4, type:'video', title:'Shopify Experience', desc:'Short-form video edit', img:null },
+    { id:5, type:'design', title:'Thumbnail Design', desc:'YouTube/IG thumbnail', img:null },
+    { id:6, type:'other', title:'Ms Office', desc:'About me & my journey', img:null },
+  ];
+
+  var currentFilter = 'all';
+  var activeItemId = null;
+  var nextId = 7;
+
+  var typeIcons = { video:'🎬', design:'🎨', content:'📸', other:'⭐' };
+  var typeLabels = { video:'Video Editing', design:'Graphic Design', content:'Content', other:'Other' };
+
+  function renderGrid() {
+    var grid = document.getElementById('portfolioGrid');
+    var filtered = currentFilter === 'all' ? workItems : workItems.filter(function(i){ return i.type === currentFilter; });
+    var html = '';
+    filtered.forEach(function(item) {
+      html += '<div class="portfolio-item" onclick="openModal('+item.id+', \''+item.type+'\')">'
+        + '<div class="portfolio-thumb">'
+        + (item.img ? '<img src="'+item.img+'" style="display:block"/>' : '<div class="thumb-icon">'+typeIcons[item.type]+'</div><div class="thumb-hint">Click to add work</div>')
+        + '<div class="portfolio-type-badge">'+typeLabels[item.type]+'</div>'
+        + '<div class="upload-overlay"><span>+ Upload</span></div>'
+        + '</div>'
+        + '<div class="portfolio-info"><h3>'+item.title+'</h3><p>'+item.desc+'</p></div>'
+        + '</div>';
+    });
+    html += '<button class="add-work-btn" onclick="addNewItem(event)">'
+      + '<div class="plus">+</div><div>Add new work</div>'
+      + '</button>';
+    grid.innerHTML = html;
+  }
+
+  function filterWork(type, btn) {
+    currentFilter = type;
+    document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    renderGrid();
+  }
+
+  function openModal(id, type) {
+    activeItemId = id;
+    var item = workItems.find(function(i){ return i.id===id; });
+    document.getElementById('modalTitle').textContent = 'Edit — '+typeLabels[type];
+    document.getElementById('modalSub').textContent = 'Update the details for this portfolio card.';
+    document.getElementById('workTitle').value = item.title;
+    document.getElementById('workDesc').value = item.desc;
+    document.getElementById('workFile').value = '';
+    document.getElementById('uploadModal').classList.add('open');
+  }
+
+  function addNewItem(e) {
+    e.stopPropagation();
+    activeItemId = null;
+    document.getElementById('modalTitle').textContent = 'Add new work';
+    document.getElementById('modalSub').textContent = 'Upload a new portfolio sample — video, design, content, etc.';
+    document.getElementById('workTitle').value = '';
+    document.getElementById('workDesc').value = '';
+    document.getElementById('workFile').value = '';
+    document.getElementById('uploadModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('uploadModal').classList.remove('open');
+  }
+
+  function saveWork() {
+    var title = document.getElementById('workTitle').value.trim();
+    var desc = document.getElementById('workDesc').value.trim();
+    var file = document.getElementById('workFile').files[0];
+    if (!title) { showToast('Please enter a title'); return; }
+    function finish(imgData) {
+      if (activeItemId === null) {
+        workItems.push({ id: nextId++, type: currentFilter === 'all' ? 'other' : currentFilter, title: title, desc: desc, img: imgData });
+      } else {
+        var item = workItems.find(function(i){ return i.id === activeItemId; });
+        item.title = title; item.desc = desc;
+        if (imgData) item.img = imgData;
+      }
+      closeModal();
+      renderGrid();
+      showToast('Saved to portfolio ✓');
+    }
+    if (file) {
+      var reader = new FileReader();
+      reader.onload = function(e){ finish(e.target.result); };
+      reader.readAsDataURL(file);
+    } else { finish(null); }
+  }
+
+  function loadAvatar(e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var img = document.getElementById('avatar-img');
+      img.src = ev.target.result;
+      img.style.display = 'block';
+      document.querySelector('.avatar-initials').style.display = 'none';
+      document.querySelector('.avatar-hint').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  function submitForm() {
+    var n = document.getElementById('cName').value.trim();
+    var e = document.getElementById('cEmail').value.trim();
+    var m = document.getElementById('cMsg').value.trim();
+    if (!n || !e || !m) { showToast('Please fill all fields'); return; }
+    showToast('Message sent! I\'ll get back to you soon 🙌');
+    document.getElementById('cName').value = '';
+    document.getElementById('cEmail').value = '';
+    document.getElementById('cMsg').value = '';
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 3000);
+  }
+
+  document.getElementById('uploadModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  renderGrid();
+</script>
+</body>
+</html>
